@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SUVIDHA – Smart Urban Digital Helpdesk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #edf2f7;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .kiosk-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #1a4fd8, #2b6cb0);
+            border-radius: 14px;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-text h1 {
+            font-size: 24px;
+            color: #2d3748;
+        }
+
+        .header-text p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* CONTENT */
+        .kiosk-content {
+            height: calc(100vh - 160px);
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        /* CARD */
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .muted {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* AUTH CARD EMPHASIS */
+        .auth-card {
+            border: 3px solid #2b6cb0;
+        }
+
+        /* INPUT */
+        .kiosk-input {
+            width: 100%;
+            height: 62px;
+            font-size: 20px;
+            padding: 0 20px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e0;
+        }
+
+        /* BUTTON */
+        .primary-btn {
+            width: 100%;
+            height: 62px;
+            font-size: 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1a4fd8, #2b6cb0);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .service-tile {
+            height: 78px;
+            font-size: 18px;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #2d3748;
+            cursor: default;
+        }
+
+        /* INFO LIST */
+        .info-list {
+            list-style: none;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+        }
+
+        .info-list li::before {
+            content: "✔ ";
+            color: #2f855a;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        .kiosk-footer {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 2px solid #e2e8f0;
+            color: #2d3748;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="kiosk-header">
+    <div class="logo">S</div>
+    <div class="header-text">
+        <h1>SUVIDHA – Smart Urban Digital Helpdesk</h1>
+        <p>A MeitY & C-DAC Initiative | Smart City 2.0</p>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="kiosk-content">
+
+    <!-- AUTHENTICATION (PRIMARY ACTION) -->
+    <section class="card auth-card">
+        <h2>Citizen Authentication</h2>
+        <p class="muted">
+            Please enter your registered Mobile Number or Unique Identification Number (UID)
+            to access SUVIDHA services.
+        </p>
+
+        <form id="otpForm" method="post">
+            {% csrf_token %}
+            <input class="kiosk-input"
+                   type="text"
+                   name="identifier"
+                   placeholder="10-digit Mobile Number / 12-digit UID"
+                   required>
+
+            <button class="primary-btn" type="button" onclick="sendOtp()">
+                Proceed to OTP Verification
+            </button>
+        </form>
+    </section>
+
+    <!-- SERVICES INFO -->
+    <section class="card">
+        <h2>Utility Services Covered Under SUVIDHA</h2>
+        <p class="muted">
+            This digital kiosk provides access to multiple public utility services.
+            Service-specific options will be available after authentication.
+        </p>
+
+        <div class="services-grid">
+            <div class="service-tile">⚡ Electricity Services</div>
+            <div class="service-tile">💧 Water Supply</div>
+            <div class="service-tile">🔥 Gas Distribution</div>
+            <div class="service-tile">🏛 Municipal Services</div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="card">
+        <h2>Services Available Through SUVIDHA</h2>
+        <ul class="info-list">
+            <li>Complaint Registration & Tracking</li>
+            <li>Service Request Submission</li>
+            <li>Document Upload & Verification</li>
+            <li>Application Status & Acknowledgement</li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="kiosk-footer">
+    © 2026 C-DAC | Ministry of Electronics & Information Technology (MeitY), Government of India
+</footer>
+<script>
+    function sendOtp() {
+        // 1️⃣ Open OTP display in new tab
+        window.open("/demo-otp/", "_blank");
+
+        // 2️⃣ Submit form → current tab goes to verify page
+        document.getElementById("otpForm").submit();
+    }
+</script>
+</body>
+</html>

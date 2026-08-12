@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SUVIDHA Demo OTP</title>
+    <style>
+        body {
+            font-family: Segoe UI, sans-serif;
+            background: #edf2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            width: 420px;
+            text-align: center;
+        }
+        .otp {
+            font-size: 40px;
+            letter-spacing: 6px;
+            margin: 20px 0;
+            color: #1a4fd8;
+            font-weight: bold;
+        }
+        .note {
+            color: #718096;
+            font-size: 14px;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 14px;
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🔐 Demo OTP</h2>
+    <p class="note">OTP sent to {{ mobile }} (demo only)</p>
+
+    <div class="otp">{{ otp }}</div>
+
+    <p class="note">
+        This OTP is shown only for hackathon demonstration.
+    </p>
+
+    <button class="btn" onclick="window.location.href='/'">
+        Back to Home
+    </button>
+</div>
+
+</body>
+</html>

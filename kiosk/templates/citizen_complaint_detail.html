@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Details | SUVIDHA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #edf2f7;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .kiosk-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #1a4fd8, #2b6cb0);
+            border-radius: 14px;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-text h1 {
+            font-size: 22px;
+            color: #2d3748;
+        }
+
+        .header-text p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .back-btn {
+            margin-left: auto;
+            padding: 10px 16px;
+            background: #edf2f7;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* CONTENT */
+        .kiosk-content {
+            height: calc(100vh - 160px);
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        h2, h3 {
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* STATUS */
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .Submitted { background: #ebf8ff; color: #2b6cb0; }
+        .In\ Review { background: #fefcbf; color: #975a16; }
+        .Resolved { background: #c6f6d5; color: #22543d; }
+        .Rejected { background: #fed7d7; color: #742a2a; }
+
+        /* DOCUMENT LINK */
+        .doc-link {
+            color: #2b6cb0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            border-left: 3px solid #2b6cb0;
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .event {
+            margin-bottom: 18px;
+        }
+
+        .event small {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            height: 85%;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            background: #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: auto;
+            background: #edf2f7;
+        }
+
+        /* FOOTER */
+        .kiosk-footer {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 2px solid #e2e8f0;
+            color: #2d3748;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="kiosk-header">
+    <div class="logo">S</div>
+    <div class="header-text">
+        <h1>Complaint Details</h1>
+        <p>SUVIDHA – Smart Urban Digital Helpdesk</p>
+    </div>
+    <a href="{% url 'dashboard' %}" class="back-btn">← Back</a>
+</header>
+
+<!-- CONTENT -->
+<main class="kiosk-content">
+
+    <!-- COMPLAINT INFO -->
+    <section class="card">
+        <h2>Complaint #{{ complaint.id }}</h2>
+
+        <p><strong>Service:</strong> {{ complaint.service.name }}</p>
+        <p><strong>Sub Service:</strong> {{ complaint.sub_service.name }}</p>
+        <p><strong>Service Number:</strong> {{ complaint.service_number }}</p>
+        <p><strong>Description:</strong><br>{{ complaint.description }}</p>
+
+        {% if complaint.document %}
+            <p>
+                <strong>Supporting Document:</strong>
+                <span class="doc-link" onclick="openDocModal('{{ complaint.document.url }}')">
+                    View Document
+                </span>
+            </p>
+        {% endif %}
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status {{ complaint.status }}">{{ complaint.status }}</span>
+        </p>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="card">
+        <h3>Admin Interaction History</h3>
+
+        {% if history %}
+            <div class="timeline">
+                {% for h in history %}
+                    <div class="event">
+                        <strong>{{ h.action }}</strong>
+                        by {{ h.updated_by.name }}<br>
+                        {{ h.remarks|default:"—" }}<br>
+                        <small>{{ h.updated_at|date:"d M Y, h:i A" }}</small>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No updates from the department yet.</p>
+        {% endif %}
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="kiosk-footer">
+    © 2026 C-DAC | Ministry of Electronics & Information Technology (MeitY), Government of India
+</footer>
+
+<!-- DOCUMENT MODAL -->
+<div class="modal" id="docModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>Document Preview</span>
+            <span class="close-btn" onclick="closeDocModal()">✕</span>
+        </div>
+        <div class="modal-body">
+            <object id="docFrame" style="width:100%; height:100%;">
+                <p style="padding:20px;">
+                    Unable to display document.
+                    <a id="docFallback" href="" target="_blank">Download</a>
+                </p>
+            </object>
+        </div>
+    </div>
+</div>
+
+<script>
+function openDocModal(url) {
+    const frame = document.getElementById("docFrame");
+    const fallback = document.getElementById("docFallback");
+
+    frame.setAttribute("data", url);
+    fallback.href = url;
+
+    document.getElementById("docModal").style.display = "flex";
+}
+
+function closeDocModal() {
+    document.getElementById("docFrame").removeAttribute("data");
+    document.getElementById("docModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
